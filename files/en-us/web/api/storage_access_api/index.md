@@ -311,7 +311,7 @@ Documentation for Firefox's new storage access policy for blocking tracking cook
 - {{domxref("Document.requestStorageAccess()")}}
   - : Allows content loaded in a third-party context (i.e., embedded in an {{htmlelement("iframe")}}) to request access to third-party cookies and unpartitioned state; returns a {{jsxref("Promise")}} that resolves if the access was granted, and rejects if access was denied.
 - {{domxref("Document.requestStorageAccessFor()")}} {{deprecated_inline}} {{non-standard_inline}}
-  - : A non-standard extension to the Storage Access API that allowed top-level sites to request third-party cookie access on behalf of embedded content originating from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). Returned a {{jsxref("Promise")}} that resolved if the access was granted, and rejected if access was denied. Deprecated and removed in Chrome alongside related website sets.
+  - : Allowed top-level sites to request third-party cookie access on behalf of embedded content in the same related website set. Removed in Chrome.
 
 > [!NOTE]
 > User interaction propagates to the promise returned by these methods, allowing the callers to take actions requiring user interaction without requiring a second click. For example, a caller could open a pop-up window from the resolved promise without triggering Firefox's pop-up blocker.
@@ -321,7 +321,7 @@ Documentation for Firefox's new storage access policy for blocking tracking cook
 - {{domxref("Permissions.query()")}}, the `"storage-access"` feature name
   - : In supporting browsers, this can query whether third-party cookie access has been granted in general, that is, to another same-site embed. If so, you can call `requestStorageAccess()` without user interaction, and the promise will resolve automatically.
 - `Permissions.query()`, the `"top-level-storage-access"` feature name {{deprecated_inline}} {{non-standard_inline}}
-  - : A separate feature name formerly used to query whether permission to access third-party cookies had already been granted via {{domxref("Document.requestStorageAccessFor()")}}. Deprecated and removed in Chrome alongside `requestStorageAccessFor()`.
+  - : Queried whether cookie access had been granted via {{domxref("Document.requestStorageAccessFor()")}}. Removed in Chrome.
 
 ### Additions to HTTP
 

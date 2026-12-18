@@ -11,9 +11,7 @@ browser-compat: api.Document.requestStorageAccessFor
 
 {{APIRef("Storage Access API")}}{{non-standard_header}}
 
-The deprecated **`requestStorageAccessFor()`** method of the {{domxref("Document")}} interface allowed top-level sites to request third-party cookie access on behalf of embedded content originating from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). It returned a {{jsxref("Promise")}} that resolved if the access was granted, and rejected if access was denied.
-
-This non-standard extension to the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API) was deprecated and removed from Chrome alongside related website sets (disabled by default in Chrome 153 and removed in Chrome 158).
+The **`requestStorageAccessFor()`** method of the {{domxref("Document")}} interface allowed top-level sites to request third-party cookie access on behalf of embedded content from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). It was disabled by default in Chrome 153 and removed in Chrome 158.
 
 ## Syntax
 
@@ -54,13 +52,11 @@ A {{jsxref("Promise")}} that fulfills with `undefined` if the access to third-pa
 
 ## Description
 
-The `requestStorageAccessFor()` method was a Chrome-only extension to the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API) that addressed challenges in adopting the API on top-level sites using cross-site images or scripts requiring [third-party](/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [unpartitioned](/en-US/docs/Web/API/Storage_Access_API#unpartitioned_versus_partitioned_cookies) cookies. It was deprecated and removed from Chrome alongside related website sets.
+`requestStorageAccessFor()` was a Chrome-only extension to the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API) that enabled [third-party](/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [unpartitioned](/en-US/docs/Web/API/Storage_Access_API#unpartitioned_versus_partitioned_cookies) cookie access for passive cross-site resources (such as {{htmlelement("img")}} or {{htmlelement("script")}} elements) embedded directly in a top-level site.
 
-`requestStorageAccessFor()` enabled third-party cookie access for cross-site resources directly embedded into a top-level site that were unable to request storage access themselves, such as {{htmlelement("img")}} elements. To activate previously granted storage access for passive embedded resources, use [storage access headers](/en-US/docs/Web/API/Storage_Access_API#storage_access_headers) instead. Cross-site content embedded in `<iframe>`s that has its own logic and resources and needs third-party cookie access should request storage access via {{domxref("Document.requestStorageAccess()")}}.
+To activate previously granted storage access for passive embedded resources, use [storage access headers](/en-US/docs/Web/API/Storage_Access_API#storage_access_headers) instead. Cross-site content embedded in `<iframe>`s should request storage access via {{domxref("Document.requestStorageAccess()")}}.
 
-To check whether permission to access third-party cookies had already been granted via `requestStorageAccessFor()`, callers used {{domxref("Permissions.query()")}} with the deprecated `"top-level-storage-access"` feature name (rather than the `"storage-access"` feature name used for {{domxref("Document.requestStorageAccess()")}}).
-
-The `Permissions.query()` call had to specify the embedded origin; for example:
+To check whether access had already been granted, callers queried {{domxref("Permissions.query()")}} with `"top-level-storage-access"` and the embedded origin:
 
 ```js
 navigator.permissions.query({
